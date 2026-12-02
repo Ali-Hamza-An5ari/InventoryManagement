@@ -1,4 +1,4 @@
-namespace Inventory.Web.Services;
+namespace Inventory.Web.Models;
 
 public enum FailureKind
 {

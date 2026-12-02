@@ -9,3 +9,4 @@ global using Inventory.Web.Domain;
 global using Inventory.Web;
 global using Microsoft.AspNetCore.Diagnostics;
 global using Inventory.Web.Infrastructure;
+global using Microsoft.AspNetCore.Mvc.RazorPages;

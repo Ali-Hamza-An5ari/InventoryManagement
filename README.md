@@ -65,10 +65,10 @@ on top. Not-found and unexpected errors render a friendly error page.
 
 ## Stretch goals
 
-- Optimistic concurrency (concurrency token on `Product`, clean conflict messages on edit and on
-  movements).
+- **Dashboard:** `/dashboard` shows total active SKUs and the count at or below reorder level. It reuses the product list query and the `IsLowStock` rule, so the dashboard can't disagree with the list.
+- **Optimistic concurrency:** concurrency token on `Product` with a clean conflict message on movements and edits.
 
-Not attempted: pagination, CSV export, dashboard, JSON endpoint.
+Not attempted: pagination and sorting, CSV export.
 
 ## Assumptions
 
@@ -81,5 +81,4 @@ Not attempted: pagination, CSV export, dashboard, JSON endpoint.
 - Pagination and sorting on the product list, plus the dashboard and JSON endpoint.
 - Serve Bootstrap locally and add jQuery unobtrusive validation for instant client-side messages.
 - Cache current stock on `Product`, updated in the same transaction, once lists get large.
-- Authentication and a `CreatedBy` audit field on movements, with structured logging.
 - Move to SQL Server with a `rowversion` column if multiple app instances are expected.

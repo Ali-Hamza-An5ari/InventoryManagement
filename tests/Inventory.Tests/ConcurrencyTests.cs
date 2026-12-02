@@ -1,3 +1,5 @@
+using Inventory.Web.Models;
+
 namespace Inventory.Tests;
 
 public sealed class ConcurrencyTests

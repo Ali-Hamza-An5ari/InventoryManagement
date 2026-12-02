@@ -1,3 +1,5 @@
+using Inventory.Web.Models;
+
 namespace Inventory.Web.Services;
 
 public sealed class InventoryService(InventoryDbContext db, TimeProvider clock) : IInventoryService
@@ -199,7 +201,12 @@ public sealed class InventoryService(InventoryDbContext db, TimeProvider clock) 
             FailureKind.Conflict,
             "This product is being updated by other requests right now. Please try again.");
     }
-
+    
+    public async Task<DashboardSummary> GetDashboardAsync(CancellationToken ct = default)
+    {
+        var products = await GetProductsAsync(search: null, includeInactive: false, ct);
+        return new DashboardSummary(products.Count, products.Count(p => p.IsLowStock));
+    }
     
     // Returns null when another request won the race and the caller should retry.
     private async Task<OperationResult?> TryRecordMovementAsync(

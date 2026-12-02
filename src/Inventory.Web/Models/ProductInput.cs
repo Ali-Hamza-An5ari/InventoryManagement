@@ -1,6 +1,4 @@
-using System.ComponentModel.DataAnnotations;
-
-namespace Inventory.Web.Services;
+namespace Inventory.Web.Models;
 
 public sealed class ProductInput
 {

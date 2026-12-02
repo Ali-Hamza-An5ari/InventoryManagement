@@ -1,3 +1,5 @@
+using Inventory.Web.Models;
+
 namespace Inventory.Tests;
 
 // A real SQLite file (not the in-memory provider) so unique indexes and

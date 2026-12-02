@@ -1,4 +1,5 @@
 using Inventory.Web.Domain;
+using Inventory.Web.Models;
 using Inventory.Web.Services;
 
 namespace Inventory.Tests;
@@ -113,5 +114,19 @@ public sealed class InventoryServiceTests : IDisposable
             productId, new ProductInput { Sku = "abc-1", Name = "Renamed", ReorderLevel = 4 });
 
         Assert.True(result.Succeeded);
+    }
+    [Fact]
+    public async Task Dashboard_CountsActiveProductsAndThoseAtOrBelowReorderLevel()
+    {
+        await _database.CreateProductAsync("LOW-1", reorderLevel: 5, initialStock: 3);
+        await _database.CreateProductAsync("AT-1", reorderLevel: 5, initialStock: 5);
+        await _database.CreateProductAsync("OK-1", reorderLevel: 5, initialStock: 10);
+        var inactiveId = await _database.CreateProductAsync("OFF-1", reorderLevel: 5, initialStock: 1);
+        await _service.SetActiveAsync(inactiveId, false);
+
+        var summary = await _service.GetDashboardAsync();
+
+        Assert.Equal(3, summary.TotalSkus);
+        Assert.Equal(2, summary.LowStockCount);
     }
 }

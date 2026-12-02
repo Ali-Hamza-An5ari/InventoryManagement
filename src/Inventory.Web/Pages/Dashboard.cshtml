@@ -1,0 +1,26 @@
+﻿@page "/dashboard"
+@model DashboardModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<h1 class="h3 mb-3">Dashboard</h1>
+
+<div class="row g-3">
+    <div class="col-md-4">
+        <div class="card">
+            <div class="card-body">
+                <div class="text-muted small">Active SKUs</div>
+                <div class="display-6">@Model.Summary.TotalSkus</div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-4">
+        <div class="card @(Model.Summary.LowStockCount > 0 ? "border-warning" : "")">
+            <div class="card-body">
+                <div class="text-muted small">At or below reorder level</div>
+                <div class="display-6">@Model.Summary.LowStockCount</div>
+            </div>
+        </div>
+    </div>
+</div>

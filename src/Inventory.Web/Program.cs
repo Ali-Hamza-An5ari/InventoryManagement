@@ -8,10 +8,6 @@ builder.Services.AddRazorPages();
 
 var app = builder.Build();
 app.UseExceptionHandler("/Error");
-/*if (!app.Environment.IsDevelopment())
-{
-    app.UseExceptionHandler("/Error");
-}*/
 
 app.UseStatusCodePagesWithReExecute("/Error", "?code={0}");
 app.UseRouting();

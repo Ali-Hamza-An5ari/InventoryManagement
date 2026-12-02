@@ -1,3 +1,4 @@
+using Inventory.Web.Models;
 using Inventory.Web.Services;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.RazorPages;

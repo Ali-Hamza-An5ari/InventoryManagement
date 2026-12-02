@@ -1,3 +1,5 @@
+using Inventory.Web.Models;
+
 namespace Inventory.Web.Services;
 
 public interface IInventoryService
@@ -17,4 +19,5 @@ public interface IInventoryService
     Task<OperationResult> SetActiveAsync(int productId, bool isActive, CancellationToken ct = default);
 
     Task<OperationResult> RecordMovementAsync(int productId, MovementType type, int quantity, string? note, CancellationToken ct = default);
+    Task<DashboardSummary> GetDashboardAsync(CancellationToken ct = default);
 }
