@@ -1,0 +1,13 @@
+@page "{id:int}"
+@model EditModel
+@{
+    ViewData["Title"] = "Edit product";
+}
+
+<h1 class="h3 mb-3">Edit product</h1>
+
+<form method="post" class="col-lg-6">
+    <partial name="_ProductForm" for="Input" />
+    <button class="btn btn-primary" type="submit">Save</button>
+    <a class="btn btn-link" asp-page="Details" asp-route-id="@Model.Id">Cancel</a>
+</form>
