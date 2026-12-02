@@ -200,6 +200,7 @@ public sealed class InventoryService(InventoryDbContext db, TimeProvider clock) 
             "This product is being updated by other requests right now. Please try again.");
     }
 
+    
     // Returns null when another request won the race and the caller should retry.
     private async Task<OperationResult?> TryRecordMovementAsync(
         int productId, MovementType type, int quantity, string? note, CancellationToken ct)

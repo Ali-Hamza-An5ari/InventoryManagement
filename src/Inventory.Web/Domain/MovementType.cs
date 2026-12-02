@@ -1,8 +1,6 @@
-using System.ComponentModel.DataAnnotations;
-
 namespace Inventory.Web.Domain;
 
-public enum MovementType
+public enum MovementType: byte
 {
     [Display(Name = "In (goods received)")]
     In = 1,

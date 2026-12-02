@@ -7,3 +7,5 @@ global using Microsoft.EntityFrameworkCore;
 global using System.ComponentModel.DataAnnotations;
 global using Inventory.Web.Domain;
 global using Inventory.Web;
+global using Microsoft.AspNetCore.Diagnostics;
+global using Inventory.Web.Infrastructure;

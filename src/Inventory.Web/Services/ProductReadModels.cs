@@ -32,3 +32,5 @@ public sealed record ProductDetails(
 {
     public bool IsLowStock => CurrentStock <= ReorderLevel;
 }
+
+public record DashboardSummary(int TotalSkus, int LowStockCount);
