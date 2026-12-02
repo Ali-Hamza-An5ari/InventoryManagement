@@ -1,5 +1,3 @@
-using Inventory.Web.Domain;
-
 namespace Inventory.Web.Services;
 
 public interface IInventoryService

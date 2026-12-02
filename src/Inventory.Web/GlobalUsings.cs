@@ -1,0 +1,9 @@
+﻿global using Inventory.Web.Data;
+global using Inventory.Web.Services;
+global using Microsoft.EntityFrameworkCore;
+global using Inventory.Web.Data;
+global using Inventory.Web.Domain;
+global using Microsoft.EntityFrameworkCore;
+global using System.ComponentModel.DataAnnotations;
+global using Inventory.Web.Domain;
+global using Inventory.Web;

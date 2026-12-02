@@ -1,9 +1,3 @@
-using Inventory.Web.Data;
-using Inventory.Web.Domain;
-using Inventory.Web.Services;
-using Microsoft.Data.Sqlite;
-using Microsoft.EntityFrameworkCore;
-
 namespace Inventory.Tests;
 
 // A real SQLite file (not the in-memory provider) so unique indexes and

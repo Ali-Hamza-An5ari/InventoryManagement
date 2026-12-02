@@ -1,7 +1,3 @@
-using Inventory.Web.Data;
-using Inventory.Web.Domain;
-using Microsoft.EntityFrameworkCore;
-
 namespace Inventory.Web.Services;
 
 public sealed class InventoryService(InventoryDbContext db, TimeProvider clock) : IInventoryService

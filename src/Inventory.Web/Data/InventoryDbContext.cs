@@ -1,6 +1,3 @@
-using Inventory.Web.Domain;
-using Microsoft.EntityFrameworkCore;
-
 namespace Inventory.Web.Data;
 
 public class InventoryDbContext(DbContextOptions<InventoryDbContext> options) : DbContext(options)

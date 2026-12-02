@@ -1,6 +1,3 @@
-using Inventory.Web.Domain;
-using Inventory.Web.Services;
-
 namespace Inventory.Tests;
 
 public sealed class ConcurrencyTests
