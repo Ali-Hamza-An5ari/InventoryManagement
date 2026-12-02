@@ -28,7 +28,8 @@ public sealed class InventoryService(InventoryDbContext db, TimeProvider clock) 
                 p.Name,
                 p.ReorderLevel,
                 p.IsActive,
-                p.Movements.Sum(m => m.Type == MovementType.In ? m.Quantity : -m.Quantity)))
+                p.Movements
+                    .Sum(m => m.Type == MovementType.In ? m.Quantity : -m.Quantity)))
             .ToListAsync(ct);
     }
 
